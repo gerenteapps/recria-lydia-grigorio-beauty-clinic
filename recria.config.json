@@ -1,0 +1,51 @@
+{
+  "versao": 1,
+  "nome": "Lydia Grigório Beauty Clinic",
+  "slug": "lydia-grigorio-beauty-clinic",
+  "segmento": "servicos",
+  "modulos": [
+    "crm",
+    "agenda",
+    "atividades",
+    "assinaturas"
+  ],
+  "oferta": {
+    "nome_do_plano": "Plano Mensal",
+    "preco_centavos": 15000,
+    "periodicidade": "mensal"
+  },
+  "tema": {
+    "primario": "#d4a017",
+    "primario_hover": "#be8e00",
+    "primario_brilho": "#e1c794",
+    "primario_texto_claro": "#8a6600",
+    "primario_texto_escuro": "#d4a017",
+    "sobre_primario": "#130c01",
+    "acento": "#dfd29b",
+    "raio_px": 10,
+    "densidade": "confortavel",
+    "par_de_fontes": "editorial",
+    "fontes": {
+      "titulos": {
+        "id": "inter-display",
+        "nome": "Inter Display"
+      },
+      "texto": {
+        "id": "inter",
+        "nome": "Inter"
+      },
+      "mono": {
+        "id": "jetbrains-mono",
+        "nome": "JetBrains Mono"
+      }
+    },
+    "tema_padrao": "escuro"
+  },
+  "logo": {
+    "modo": "texto",
+    "texto": "Lydia Grigório Beauty Clinic",
+    "caminho_simbolo": "/simbolo.png"
+  },
+  "versao_do_template": "0.1.0",
+  "gerado_em": "2026-12-26T23:00:56.039Z"
+}

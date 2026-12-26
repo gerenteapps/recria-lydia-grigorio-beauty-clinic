@@ -1,0 +1,56 @@
+{
+  "id": "log_sub_renewed_2b8d4e6f",
+  "event": "subscription.renewed",
+  "apiVersion": 2,
+  "devMode": true,
+  "data": {
+    "subscription": {
+      "id": "subs_k2m9x4d7q1",
+      "amount": 9700,
+      "currency": "BRL",
+      "method": "CARD",
+      "status": "ACTIVE",
+      "frequency": "MONTHLY",
+      "canceledAt": null,
+      "cancelPolicy": null,
+      "cancelledDueTo": null
+    },
+    "customer": {
+      "id": "cust_a1b2c3d4e5",
+      "name": "Maria da Silva",
+      "email": "maria@exemplo.com.br",
+      "taxId": "***.456.789-**"
+    },
+    "checkout": {
+      "id": "bill_x9y8z7w6v5",
+      "externalId": "5f1c2b3a-4d5e-4f60-9a7b-8c9d0e1f2a3b",
+      "url": "https://app.abacatepay.com/pay/bill_x9y8z7w6v5",
+      "amount": 9700,
+      "paidAmount": 19400,
+      "platformFee": 80,
+      "status": "PAID",
+      "methods": ["PIX", "CARD"],
+      "frequency": "SUBSCRIPTION",
+      "devMode": true,
+      "customerId": "cust_a1b2c3d4e5",
+      "metadata": { "empresa_id": "a3b4c5d6-e7f8-4a9b-8c0d-1e2f3a4b5c6d", "assinatura_id": "5f1c2b3a-4d5e-4f60-9a7b-8c9d0e1f2a3b" },
+      "createdAt": "2026-12-05T14:02:11.000Z",
+      "updatedAt": "2027-01-05T14:00:03.000Z"
+    },
+    "payment": {
+      "id": "card_r1e2n3e4w5",
+      "externalId": null,
+      "amount": 9700,
+      "paidAmount": 9700,
+      "platformFee": 400,
+      "status": "APPROVED",
+      "receiptUrl": "https://app.abacatepay.com/receipt/card_r1e2n3e4w5",
+      "metadata": {}
+    },
+    "payerInformation": {
+      "method": "CARD",
+      "utms": {},
+      "CARD": { "number": "4242", "brand": "VISA" }
+    }
+  }
+}

@@ -1,0 +1,957 @@
+/* GERADO por npm run sincronizar a partir de apps/studio/app/globals.css — não edite aqui; edite o do Studio */
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "./tema.css";
+
+/*
+ * Variante dark: vale dentro de html.dark ou de [data-tema="escuro"], e não vaza para um
+ * [data-tema="claro"] aninhado (página clara com painel escuro com cartão claro dentro, como na
+ * landing). Cobre até 3 níveis: escuro → claro → escuro → claro.
+ */
+@custom-variant dark (&:is(:is(:is(.dark, [data-tema="escuro"]), :is(.dark, [data-tema="escuro"]) *):not(:is([data-tema="claro"], [data-tema="claro"] *)), :is([data-tema="claro"] :is(.dark, [data-tema="escuro"]), [data-tema="claro"] :is(.dark, [data-tema="escuro"]) *):not(:is([data-tema="claro"] :is(.dark, [data-tema="escuro"]) [data-tema="claro"], [data-tema="claro"] :is(.dark, [data-tema="escuro"]) [data-tema="claro"] *))));
+
+/*
+ * Recr.ia · design system. Regras em DESIGN.md (raiz do repositório); valores em
+ * packages/design/tokens.json, conferidos pelo teste packages/design/src/tokens.test.ts.
+ * Único lugar com hex, junto do tema.css. Componentes consomem só nomes: var(--primario),
+ * bg-superficie, text-texto-secundario, rounded-cartao, shadow-cartao…
+ * Os blocos marcados "studio:inicio" … "studio:fim" são só do Studio; o resto vai também para o template
+ * (npm run sincronizar). Escopos: [data-tema="claro"] (o padrão da página), [data-tema="escuro"]
+ * (escuro local do Studio: herói, cabeçalho no topo, mega menu, rodapé e painéis) e .dark (tema
+ * escuro opcional do app, next-themes).
+ */
+
+/* ===== Neutros e semânticas do sistema gerado (o Studio sobrepõe no bloco dele, mais abaixo) ===== */
+:root,
+[data-tema="claro"] {
+  /* claro: areia */
+  --fundo: #f8f6f2;
+  --superficie: #ffffffde;
+  --superficie-2: #f0ede8;
+  --borda: rgba(29, 26, 23, 0.1);
+  --borda-forte: rgba(29, 26, 23, 0.18);
+  --texto: #1d1a17;
+  --texto-secundario: #5b6478;
+  --base-escuro: #0b0e13;
+  /* semânticas legíveis como texto neste tema (≥ 4,5:1 sobre --superficie-2) */
+  --sucesso: #007c43;
+  --aviso: #8f6400;
+  --erro: #cb2d38;
+  --info: #146dc0;
+  /* texto semântico sobre a tinta da própria cor (selos, avisos): ≥ 4,5:1 também sobre /15 e /10 */
+  --sucesso-texto: #00663a;
+  --aviso-texto: #7a5500;
+  --erro-texto: #a8232d;
+  --info-texto: #0f5ca3;
+  /* preenchimentos sólidos (barras, pontos), iguais nos dois temas */
+  --sucesso-cheio: #2fbf71;
+  --aviso-cheio: #f5b53f;
+  --erro-cheio: #e5484d;
+  --info-cheio: #4c9df3;
+
+  --sombra-cartao: 0 1px 2px rgba(29, 26, 23, 0.05);
+  --sombra-flutuante: 0 16px 40px -12px rgba(29, 26, 23, 0.25);
+  --sombra-botao: 0 6px 18px -9px color-mix(in oklch, var(--primario-hover) 50%, transparent), inset 0 1px 0 0 rgba(255, 255, 255, 0.3);
+
+  /* movimento (DESIGN.md §10) */
+  --dur-1: 120ms;
+  --dur-2: 200ms;
+  --dur-3: 320ms;
+  --dur-4: 600ms;
+  --dur-revelar: 850ms;
+  --dur-cor: 200ms;
+  --dur-link-cartao: 250ms;
+  --dur-botao: 300ms;
+  --dur-cartao: 420ms;
+  --dur-cabecalho: 550ms;
+}
+.dark,
+[data-tema="escuro"] {
+  /* escuro: carvão azulado */
+  --fundo: #0b0e13;
+  --superficie: #12161d;
+  --superficie-2: #1a2028;
+  --borda: rgba(255, 255, 255, 0.08);
+  --borda-forte: rgba(255, 255, 255, 0.14);
+  --texto: #f4f6f8;
+  --texto-secundario: #9aa3b2;
+  --sucesso: #4ade80;
+  --aviso: #fbbf24;
+  --erro: #f87171;
+  --info: #4c9df3;
+  --sucesso-texto: #86efac;
+  --aviso-texto: #fcd34d;
+  --erro-texto: #fca5a5;
+  --info-texto: #93c5fd;
+
+  --sombra-cartao: none;
+  --sombra-flutuante: 0 16px 40px -12px rgba(0, 0, 0, 0.6);
+  --sombra-botao: 0 6px 18px -9px color-mix(in oklch, var(--primario) 55%, transparent), inset 0 1px 0 0 rgba(255, 255, 255, 0.18);
+}
+
+/* ===== Derivados, tokens do kit e mapa shadcn — declarados também em .dark e [data-tema] para
+   funcionar em escopo. Os do kit têm aqui um padrão para o sistema gerado; o Studio dá os valores
+   do DESIGN.md no bloco dele. ===== */
+:root,
+.dark,
+[data-tema] {
+  /* cantos (DESIGN.md §8.1): as fórmulas. O tema.css de cada sistema dá o --raio e as entradas do
+     estilo (--raio-selo, --raio-tile e --respiro-cartao, da tabela CANTOS_POR_ESTILO de
+     packages/design); por isso não são declaradas aqui. Dentro = concêntrico com o recuo de 8 px
+     das listas, colunas e folhas, mais a borda de 1 px (2, 7, 13 e 21 px: sempre abaixo do controle). */
+  --raio-controle: var(--raio);
+  --raio-botao: var(--raio-controle);
+  --raio-cartao: calc(var(--raio) + 6px);
+  --raio-dentro: max(2px, calc(var(--raio-cartao) - 9px));
+  --raio-chip: var(--raio-selo, var(--raio-pilula));
+  --raio-sm: max(4px, calc(var(--raio) - 4px));
+  --raio-md: var(--raio);
+  --raio-lg: calc(var(--raio) + 4px);
+  --raio-xl: calc(var(--raio) + 8px);
+  --raio-2xl: calc(var(--raio) + 12px);
+  --raio-3xl: calc(var(--raio) + 16px);
+  --raio-4xl: calc(var(--raio) + 20px);
+  --raio-pilula: 999px;
+
+  /* superfícies translúcidas, campo, foco e destaques do kit */
+  --superficie-vidro: color-mix(in oklch, var(--superficie) 87%, transparent);
+  --superficie-janela: color-mix(in oklch, var(--superficie) 92.5%, transparent);
+  --borda-campo: var(--borda-forte);
+  --anel-foco: var(--primario);
+  --sobrancelha: var(--primario-texto);
+  --titulo-destaque: var(--texto-secundario);
+  --titulo-destaque-display: var(--primario-texto);
+  --destaque-suave: color-mix(in oklch, var(--primario) 10%, var(--superficie));
+  /* a conversa do card do lead (0012, no padrão do Venttur): os balões e o fundo saem do tema */
+  --conversa-fundo: color-mix(in oklch, var(--primario) 5%, var(--superficie-2));
+  --conversa-desenho: color-mix(in oklch, var(--texto) 7%, transparent);
+  --bolha-saida: color-mix(in oklch, var(--primario) 16%, var(--superficie));
+  --bolha-entrada: var(--superficie);
+  --tique-lido: #2f80ed;
+  --destaque-suave-borda: color-mix(in oklch, var(--primario) 28%, var(--superficie));
+  /* botão secundário, CTA da navegação e CTA sobre fundo escuro */
+  --botao-secundario-fundo: var(--superficie);
+  --botao-secundario-texto: var(--texto);
+  --botao-secundario-borda: var(--borda-forte);
+  --cta-nav: var(--primario);
+  --cta-nav-hover: var(--primario-hover);
+  --sobre-cta-nav: var(--sobre-primario);
+  --cta-escuro: var(--primario-brilho);
+  --cta-escuro-hover: var(--acento);
+  --sobre-cta-escuro: var(--base-escuro);
+  /* sombras do kit */
+  --sombra-botao-hover: var(--sombra-botao);
+  --sombra-botao-fantasma: 0 2px 4px rgba(0, 0, 0, 0.02);
+  --sombra-cartao-hover: var(--sombra-flutuante);
+  --sombra-no: 0 4px 8px rgba(0, 0, 0, 0.05);
+  --anel-no: 0 0 0 5px color-mix(in oklch, var(--primario) 14%, transparent);
+
+  --background: var(--fundo);
+  --foreground: var(--texto);
+  --card: var(--superficie);
+  --card-foreground: var(--texto);
+  --popover: var(--superficie);
+  --popover-foreground: var(--texto);
+  --primary: var(--primario);
+  --primary-foreground: var(--sobre-primario);
+  --secondary: var(--superficie-2);
+  --secondary-foreground: var(--texto);
+  --muted: var(--superficie-2);
+  --muted-foreground: var(--texto-secundario);
+  --accent: color-mix(in oklch, var(--primario) 12%, var(--superficie));
+  --accent-foreground: var(--texto);
+  --destructive: var(--erro);
+  --border: var(--borda);
+  --input: var(--borda-campo);
+  --ring: var(--anel-foco);
+  --chart-1: var(--primario);
+  --chart-5: var(--texto-secundario);
+  --sidebar: var(--fundo);
+  --sidebar-foreground: var(--texto);
+  --sidebar-primary: var(--primario);
+  --sidebar-primary-foreground: var(--sobre-primario);
+  --sidebar-accent: var(--superficie-2);
+  --sidebar-accent-foreground: var(--texto);
+  --sidebar-border: var(--borda);
+  --sidebar-ring: var(--anel-foco);
+  --radius: var(--raio-cartao);
+}
+
+/* ===== Escala de tipo, espaço e layout (DESIGN.md §6, §7 e §15), igual nos dois apps ===== */
+:root {
+  --tam-display-xl: clamp(48px, 5.75vw, 84px);
+  --tam-display-l: clamp(40px, 5.6vw, 76px);
+  --tam-h2: 55px;
+  --tam-h2-painel: clamp(34px, 4.2vw, 58px);
+  --tam-h2-cartao: clamp(30px, 3.1vw, 44px);
+  --tam-numero-xl: 64px;
+  --tam-numero-l: 46px;
+  --tam-numero-rota: clamp(37px, 4.4vw, 62px);
+  --tam-numero-retorno: clamp(62px, 6vw, 82px);
+  --tam-h3: clamp(25px, 2.5vw, 34px);
+  --tam-h3-m: 23px;
+  --tam-h3-p: 19px;
+  --tam-h4: 16px;
+  --tam-lead: 17px;
+  --tam-corpo: 16px;
+  --tam-corpo-p: 14px;
+  --tam-ui: 14px;
+  --tam-link: 13px;
+  --tam-legenda: 12px;
+  --tam-sobrancelha: 11px;
+  --tam-micro: 11px;
+
+  --espaco-1: 4px;
+  --espaco-2: 8px;
+  --espaco-sinal: 9px;
+  --espaco-3: 12px;
+  --espaco-4: 16px;
+  --espaco-5: 20px;
+  --espaco-6: 24px;
+  --espaco-cartao: 30px;
+  --espaco-8: 32px;
+  --espaco-10: 40px;
+  --espaco-12: 48px;
+  --espaco-14: 56px;
+  --espaco-18: 72px;
+  --espaco-25: 100px;
+  --conteiner: 1200px;
+  --margem: 48px;
+  --secao-topo: 100px;
+  --secao-base: 50px;
+}
+@media (width <= 1100px) {
+  :root {
+    --margem: 32px;
+  }
+}
+@media (width <= 850px) {
+  :root {
+    --tam-h2: 45px;
+    --secao-topo: 75px;
+    --secao-base: 35px;
+  }
+}
+@media (width <= 700px) {
+  :root {
+    --tam-display-xl: clamp(40px, 9vw, 60px);
+  }
+}
+@media (width <= 600px) {
+  :root {
+    --margem: 20px;
+    --tam-h2: 36px;
+    --secao-topo: 57px;
+    --secao-base: 23px;
+  }
+}
+
+/* ===== Easings (DESIGN.md §10): em @theme static para existirem como variável e como ease-* ===== */
+@theme static {
+  --ease-saida: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-quinta: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-elevar: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-encaixe: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@theme inline {
+  /* fontes → font-titulos, font-texto, font-mono (font-sans e font-heading = aliases) */
+  --font-titulos: var(--fonte-titulos);
+  --font-texto: var(--fonte-texto);
+  --font-mono: var(--fonte-mono);
+  --font-sans: var(--fonte-texto);
+  --font-heading: var(--fonte-titulos);
+
+  /* cores em pt-BR → bg-primario, text-texto-secundario, border-borda… */
+  --color-primario: var(--primario);
+  --color-primario-hover: var(--primario-hover);
+  --color-primario-brilho: var(--primario-brilho);
+  --color-primario-texto: var(--primario-texto);
+  --color-sobre-primario: var(--sobre-primario);
+  --color-acento: var(--acento);
+  --color-fundo: var(--fundo);
+  --color-superficie: var(--superficie);
+  --color-superficie-2: var(--superficie-2);
+  --color-superficie-vidro: var(--superficie-vidro);
+  --color-superficie-janela: var(--superficie-janela);
+  --color-borda: var(--borda);
+  --color-borda-forte: var(--borda-forte);
+  --color-borda-campo: var(--borda-campo);
+  --color-texto: var(--texto);
+  --color-texto-secundario: var(--texto-secundario);
+  --color-titulo-destaque: var(--titulo-destaque);
+  --color-titulo-destaque-display: var(--titulo-destaque-display);
+  --color-sobrancelha: var(--sobrancelha);
+  --color-anel-foco: var(--anel-foco);
+  --color-destaque-suave: var(--destaque-suave);
+  --color-destaque-suave-borda: var(--destaque-suave-borda);
+  --color-botao-secundario-fundo: var(--botao-secundario-fundo);
+  --color-botao-secundario-texto: var(--botao-secundario-texto);
+  --color-botao-secundario-borda: var(--botao-secundario-borda);
+  --color-cta-nav: var(--cta-nav);
+  --color-cta-nav-hover: var(--cta-nav-hover);
+  --color-sobre-cta-nav: var(--sobre-cta-nav);
+  --color-cta-escuro: var(--cta-escuro);
+  --color-cta-escuro-hover: var(--cta-escuro-hover);
+  --color-sobre-cta-escuro: var(--sobre-cta-escuro);
+  --color-sucesso: var(--sucesso);
+  --color-aviso: var(--aviso);
+  --color-erro: var(--erro);
+  --color-info: var(--info);
+  --color-sucesso-cheio: var(--sucesso-cheio);
+  --color-aviso-cheio: var(--aviso-cheio);
+  --color-erro-cheio: var(--erro-cheio);
+  --color-info-cheio: var(--info-cheio);
+  --color-sucesso-texto: var(--sucesso-texto);
+  --color-aviso-texto: var(--aviso-texto);
+  --color-erro-texto: var(--erro-texto);
+  --color-info-texto: var(--info-texto);
+  --color-base-escuro: var(--base-escuro);
+
+  /* nomes shadcn (o kit components/ui usa) */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-primary-texto: var(--primario-texto);
+
+  /* raios → rounded-sm…4xl e os cantos do §8.1: rounded-controle (= rounded-botao), rounded-cartao,
+     rounded-dentro, rounded-selo, rounded-chip, rounded-tile e rounded-pilula. Selo e tile vêm do
+     tema.css; o padrão aqui só vale para um tema.css antigo, sem as linhas de canto. */
+  --radius-sm: var(--raio-sm);
+  --radius-md: var(--raio-md);
+  --radius-lg: var(--raio-lg);
+  --radius-xl: var(--raio-xl);
+  --radius-2xl: var(--raio-2xl);
+  --radius-3xl: var(--raio-3xl);
+  --radius-4xl: var(--raio-4xl);
+  --radius-controle: var(--raio-controle);
+  --radius-botao: var(--raio-botao);
+  --radius-cartao: var(--raio-cartao);
+  --radius-dentro: var(--raio-dentro);
+  --radius-tile: var(--raio-tile, 25%);
+  --radius-selo: var(--raio-selo, var(--raio-pilula));
+  --radius-chip: var(--raio-chip);
+  --radius-pilula: var(--raio-pilula);
+
+  /* sombras → shadow-cartao, shadow-cartao-hover, shadow-flutuante, shadow-botao, shadow-botao-hover,
+     shadow-botao-fantasma, shadow-no, shadow-anel-no */
+  --shadow-cartao: var(--sombra-cartao);
+  --shadow-cartao-hover: var(--sombra-cartao-hover);
+  --shadow-flutuante: var(--sombra-flutuante);
+  --shadow-botao: var(--sombra-botao);
+  --shadow-botao-hover: var(--sombra-botao-hover);
+  --shadow-botao-fantasma: var(--sombra-botao-fantasma);
+  --shadow-no: var(--sombra-no);
+  --shadow-anel-no: var(--anel-no);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    font-family: var(--fonte-texto);
+    color-scheme: light;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+    overflow-x: clip;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  /* Seção com tema próprio (landing: página clara com blocos escuros) */
+  [data-tema] {
+    color: var(--foreground);
+  }
+  [data-tema="claro"] {
+    color-scheme: light;
+  }
+  [data-tema="escuro"] {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-size: clamp(15px, 14.25px + 0.2vw, 16px);
+    line-height: 1.5;
+    min-height: 100dvh;
+    overflow-wrap: break-word;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--fonte-titulos);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: color-mix(in oklch, var(--primario) 30%, transparent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  /* Quem pede menos movimento não recebe animação nem transição longa */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ===== Escala tipográfica do sistema gerado (docs/UX.md §4.1): celular → desktop em clamp ===== */
+/* Peso, largura, tracking e altura vêm de variáveis: o fallback é o do sistema gerado; o Studio sobrepõe */
+@utility text-display-1 {
+  font-family: var(--fonte-titulos);
+  font-size: clamp(40px, 16px + 6.4vw, 72px);
+  line-height: var(--display-1-altura, 1.08);
+  letter-spacing: var(--display-1-tracking, -0.045em);
+  font-weight: var(--display-1-peso, 700);
+  font-stretch: var(--display-1-largura, 110%);
+  text-wrap: balance;
+}
+@utility text-display-2 {
+  font-family: var(--fonte-titulos);
+  font-size: clamp(32px, 14px + 4.8vw, 56px);
+  line-height: var(--display-2-altura, 1.1);
+  letter-spacing: var(--display-2-tracking, -0.04em);
+  font-weight: var(--display-2-peso, 650);
+  font-stretch: var(--display-2-largura, 105%);
+  text-wrap: balance;
+}
+@utility text-h1 {
+  font-family: var(--fonte-titulos);
+  font-size: clamp(28px, 19px + 2.4vw, 40px);
+  line-height: 1.15;
+  letter-spacing: var(--h1-tracking, -0.03em);
+  font-weight: var(--h1-peso, 600);
+  font-stretch: 100%;
+}
+@utility text-h2 {
+  font-family: var(--fonte-titulos);
+  font-size: clamp(22px, 17.5px + 1.2vw, 28px);
+  line-height: 1.25;
+  letter-spacing: var(--h2-tracking, -0.025em);
+  font-weight: var(--h2-peso, 600);
+  font-stretch: 100%;
+}
+@utility text-h3 {
+  font-family: var(--fonte-titulos);
+  font-size: clamp(18px, 16.5px + 0.4vw, 20px);
+  line-height: 1.35;
+  letter-spacing: var(--h3-tracking, -0.015em);
+  font-weight: var(--h3-peso, 600);
+  font-stretch: 100%;
+}
+@utility text-corpo-lg {
+  font-family: var(--fonte-texto);
+  font-size: clamp(17px, 16.25px + 0.2vw, 18px);
+  line-height: 1.55;
+  letter-spacing: -0.012em;
+}
+@utility text-corpo {
+  font-family: var(--fonte-texto);
+  font-size: clamp(15px, 14.25px + 0.2vw, 16px);
+  line-height: 1.5;
+}
+@utility text-pequeno {
+  font-family: var(--fonte-texto);
+  font-size: 13px;
+  line-height: 1.4;
+}
+/* Rótulo técnico: "ETAPA 02", "ÚLTIMO ACESSO": caixa alta, 0.1em (mono no sistema gerado; no Studio, a fonte da UI) */
+@utility text-rotulo {
+  font-family: var(--fonte-rotulo, var(--fonte-mono));
+  font-size: 11px;
+  line-height: 1.45;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+@utility rotulo {
+  font-family: var(--fonte-rotulo, var(--fonte-mono));
+  font-size: 11px;
+  line-height: 1.45;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--texto-secundario);
+}
+/* Números de KPI: títulos estreitados, algarismos tabulares */
+@utility numero-kpi {
+  font-family: var(--fonte-titulos);
+  font-weight: var(--kpi-peso, 600);
+  font-stretch: var(--kpi-largura, 90%);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+/* Eixo de largura (Mona Sans 75–125, Roboto Flex 25–151): largura-85, largura-110… */
+@utility largura-* {
+  font-stretch: calc(--value(integer) * 1%);
+}
+@utility estreito {
+  font-stretch: 85%;
+}
+@utility largo {
+  font-stretch: 110%;
+}
+
+/* ===== Escala do DESIGN.md §6 (tipo-*): títulos finos e apertados, 2ª frase num <em> sem itálico ===== */
+@utility tipo-display-xl {
+  font-family: var(--fonte-titulos);
+  font-size: var(--tam-display-xl);
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+  font-weight: 400;
+  text-wrap: balance;
+  & em {
+    font-style: normal;
+    font-weight: 300;
+    color: var(--titulo-destaque-display);
+  }
+}
+@utility tipo-display-l {
+  font-family: var(--fonte-titulos);
+  font-size: var(--tam-display-l);
+  line-height: 1.08;
+  letter-spacing: -0.05em;
+  font-weight: 300;
+  text-wrap: balance;
+  & em {
+    font-style: normal;
+    font-weight: 400;
+    color: var(--titulo-destaque);
+  }
+}
+@utility tipo-h2-secao {
+  font-family: var(--fonte-titulos);
+  font-size: var(--tam-h2);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  font-weight: 300;
+  text-wrap: balance;
+  & em {
+    font-style: normal;
+    font-weight: 400;
+    color: var(--titulo-destaque);
+  }
+}
+@utility tipo-h2-painel {
+  font-family: var(--fonte-titulos);
+  font-size: var(--tam-h2-painel);
+  line-height: 1.08;
+  letter-spacing: -0.05em;
+  font-weight: 300;
+  text-wrap: balance;
+  & em {
+    font-style: normal;
+    font-weight: 400;
+    color: var(--titulo-destaque);
+  }
+}
+@utility tipo-h2-cartao {
+  font-family: var(--fonte-titulos);
+  font-size: var(--tam-h2-cartao);
+  line-height: 1.06;
+  letter-spacing: -0.05em;
+  font-weight: 300;
+  text-wrap: balance;
+  & em {
+    font-style: normal;
+    font-weight: 400;
+    color: var(--titulo-destaque);
+  }
+}
+@utility tipo-numero-xl {
+  font-family: var(--fonte-titulos);
+  font-size: var(--tam-numero-xl);
+  line-height: 1;
+  letter-spacing: -0.07em;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+}
+@utility tipo-numero-l {
+  font-family: var(--fonte-titulos);
+  font-size: var(--tam-numero-l);
+  line-height: 1;
+  letter-spacing: -0.055em;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+@utility tipo-numero-rota {
+  font-family: var(--fonte-titulos);
+  font-size: var(--tam-numero-rota);
+  line-height: 1;
+  letter-spacing: -2.8px;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+}
+@utility tipo-numero-retorno {
+  font-family: var(--fonte-titulos);
+  font-size: var(--tam-numero-retorno);
+  line-height: 1;
+  letter-spacing: -6px;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+}
+@utility tipo-h3 {
+  font-family: var(--fonte-titulos);
+  font-size: var(--tam-h3);
+  line-height: 1.13;
+  letter-spacing: -0.035em;
+  font-weight: 400;
+}
+@utility tipo-h3-m {
+  font-family: var(--fonte-titulos);
+  font-size: var(--tam-h3-m);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  font-weight: 400;
+}
+@utility tipo-h3-p {
+  font-family: var(--fonte-titulos);
+  font-size: var(--tam-h3-p);
+  line-height: 1.3;
+  letter-spacing: -0.035em;
+  font-weight: 400;
+}
+@utility tipo-h4 {
+  font-family: var(--fonte-titulos);
+  font-size: var(--tam-h4);
+  line-height: 1.3;
+  letter-spacing: -0.035em;
+  font-weight: 400;
+}
+@utility tipo-lead {
+  font-family: var(--fonte-texto);
+  font-size: var(--tam-lead);
+  line-height: 1.8;
+  letter-spacing: -0.01em;
+  font-weight: 300;
+  color: var(--texto-secundario);
+  max-width: 520px;
+}
+@utility tipo-corpo {
+  font-family: var(--fonte-texto);
+  font-size: var(--tam-corpo);
+  line-height: 1.75;
+  letter-spacing: -0.01em;
+  font-weight: 300;
+}
+/* corpo pequeno: 400, porque peso 300 só a partir de 15 px (§13) */
+@utility tipo-corpo-p {
+  font-family: var(--fonte-texto);
+  font-size: var(--tam-corpo-p);
+  line-height: 1.7;
+  font-weight: 400;
+}
+@utility tipo-ui {
+  font-family: var(--fonte-texto);
+  font-size: var(--tam-ui);
+  line-height: 1.2;
+  font-weight: 500;
+}
+@utility tipo-link {
+  font-family: var(--fonte-texto);
+  font-size: var(--tam-link);
+  line-height: 1.2;
+  font-weight: 500;
+}
+@utility tipo-legenda {
+  font-family: var(--fonte-texto);
+  font-size: var(--tam-legenda);
+  line-height: 1.7;
+  font-weight: 400;
+}
+/* Sobrancelha (eyebrow): 11 px, 500, +0.1em, caixa alta por CSS; nunca digitada em maiúsculas */
+@utility tipo-sobrancelha {
+  font-family: var(--fonte-texto);
+  font-size: var(--tam-sobrancelha);
+  line-height: 1.6;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sobrancelha);
+}
+@utility tipo-micro {
+  font-family: var(--fonte-texto);
+  font-size: var(--tam-micro);
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+/* ===== Layout (DESIGN.md §7) ===== */
+/* Container: 1200 px com margem de 48 px (32 até 1100, 20 até 600) */
+@utility secao-central {
+  width: calc(100% - 2 * var(--margem));
+  max-width: var(--conteiner);
+  margin-inline: auto;
+}
+/* Respiro de seção: 100/50 px (75/35 até 850, 57/23 até 600) */
+@utility secao-ritmo {
+  padding-top: var(--secao-topo);
+  padding-bottom: var(--secao-base);
+}
+/* Respiro dos cartões do app (DESIGN.md §8.1): o --respiro-cartao do estilo a partir de 768 px e
+   4 px a menos no celular (suave: 16 → 20 px; arredondado: 18 → 22; pílula: 20 → 24) */
+@utility respiro-cartao {
+  padding: calc(var(--respiro-cartao) - 4px);
+  @media (width >= 48rem) {
+    padding: var(--respiro-cartao);
+  }
+}
+/* Cartões compactos (de lista e de formulário): 4 px a menos que o respiro-cartao (suave: 12 → 16 px) */
+@utility respiro-cartao-compacto {
+  padding: calc(var(--respiro-cartao) - 8px);
+  @media (width >= 48rem) {
+    padding: calc(var(--respiro-cartao) - 4px);
+  }
+}
+
+/* ===== Superfícies e efeitos ===== */
+/* Vidro: nav e botão secundário */
+@utility vidro {
+  background-color: color-mix(in oklch, var(--superficie) 72%, transparent);
+  border: 1px solid var(--borda);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+/* Hairline com realce interno (cartões de destaque) */
+@utility realce-interno {
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+}
+/* Brilho do herói: o primário irradiando do topo */
+@utility brilho-do-topo {
+  background-image:
+    radial-gradient(60% 40% at 50% 0%, color-mix(in oklch, var(--primario) 18%, transparent), transparent 70%),
+    radial-gradient(40% 35% at 0% 20%, color-mix(in oklch, var(--acento) 10%, transparent), transparent 70%);
+}
+/* Grão fino (SVG de ruído); use num pseudo-elemento ou camada absoluta, só no escuro */
+@utility grao {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  opacity: 0.05;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+/* Grade sutil de fundo */
+@utility grade-decorativa {
+  background-image:
+    linear-gradient(to right, color-mix(in oklch, var(--texto) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklch, var(--texto) 6%, transparent) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(70% 60% at 50% 0%, black, transparent 80%);
+}
+/* Degradê primário → acento (botão "brilho", selos) */
+@utility fundo-primario-degrade {
+  background-image: linear-gradient(135deg, var(--primario), var(--acento));
+}
+
+/* ===== Foco (DESIGN.md §13): anel de 3 px a 5 px do elemento, na cor --anel-foco ===== */
+@utility foco-anel {
+  outline: none;
+  &:focus-visible {
+    outline: 3px solid var(--anel-foco);
+    outline-offset: 5px;
+  }
+}
+/* Campos: o mesmo anel, colado (2 px), porque o campo já tem borda */
+@utility foco-campo {
+  outline: none;
+  &:focus-visible {
+    outline: 3px solid var(--anel-foco);
+    outline-offset: 2px;
+  }
+}
+
+/* ===== Movimento (sempre atrás de prefers-reduced-motion) ===== */
+/* Lift no hover, só com ponteiro e sem redução de movimento */
+@utility levantar {
+  transition: translate var(--dur-2) var(--ease-saida), box-shadow var(--dur-2) var(--ease-saida);
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    &:hover {
+      translate: 0 -3px;
+    }
+  }
+}
+/* Reveal por IntersectionObserver (§10): começa 22 px abaixo e transparente e ganha .is-visible
+   (ou .visivel, nome antigo) em 0,85 s. Com movimento reduzido, nada fica escondido. */
+@utility will-reveal {
+  @media (prefers-reduced-motion: no-preference) {
+    opacity: 0;
+    translate: 0 22px;
+    transition: opacity var(--dur-revelar) var(--ease-saida), translate var(--dur-revelar) var(--ease-saida);
+    &:is(.is-visible, .visivel) {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+}
+@utility revelar {
+  @media (prefers-reduced-motion: no-preference) {
+    opacity: 0;
+    translate: 0 22px;
+    transition: opacity var(--dur-revelar) var(--ease-saida), translate var(--dur-revelar) var(--ease-saida);
+    &:is(.is-visible, .visivel) {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+}
+/* Entrada do item novo numa lista / balão do chat: 6px + opacidade */
+@utility entrar-suave {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: entrar-suave var(--dur-2) var(--ease-saida) both;
+  }
+}
+@keyframes entrar-suave {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+/* Ambiente lento (orbe do mascote, ondas do herói): 18–30 s */
+@utility flutuar {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: flutuar 24s var(--ease-in-out) infinite alternate;
+  }
+}
+@keyframes flutuar {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 -14px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+/* O fundo da conversa do card do lead (0012): a cor sai do tema e o desenho é uma máscara (um padrão
+   próprio do template, de traços leves: balão, coração, estrela, agenda, confirmado), por cima. */
+@utility fundo-da-conversa {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--conversa-fundo);
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: var(--conversa-desenho);
+    mask: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 24h30a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H36l-9 7v-7h-5a6 6 0 0 1-6-6V30a6 6 0 0 1 6-6z'/%3E%3Cpath d='M140 62l-11-11a7 7 0 0 1 11-9 7 7 0 0 1 11 9z'/%3E%3Cpath d='M196 118l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z'/%3E%3Crect x='34' y='138' width='34' height='30' rx='5'/%3E%3Cpath d='M34 148h34M44 133v9M58 133v9'/%3E%3Ccircle cx='150' cy='186' r='13'/%3E%3Cpath d='M144 186l4 4 8-8'/%3E%3Cpath d='M92 92c6-10 18-10 24 0'/%3E%3Ccircle cx='104' cy='104' r='2'/%3E%3Cpath d='M200 30l10 10M210 30l-10 10'/%3E%3Ccircle cx='88' cy='212' r='3'/%3E%3Ccircle cx='226' cy='214' r='2'/%3E%3C/svg%3E") 0 0 / 240px 240px repeat;
+  }
+}
+
+/* Rolagem de lado sem a barra à vista (as abas e a linha de ações do card no celular). */
+@utility rolagem-sem-barra {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Navegação pendente (13/12/2026). Sem tela de carregamento entre as telas: a atual fica até a nova chegar
+   (um loading.tsx segurava o esqueleto por no mínimo 300 ms, mesmo com a página pronta em 100 ms). O Link do
+   kit põe um [data-navegando] dentro do link clicado enquanto a página carrega; se passar de 150 ms, esta
+   barra fina corre no alto da tela. Para quem reduz movimento, ela aparece parada. */
+.barra-de-navegacao {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: 70;
+  height: 2px;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    width: 40%;
+    border-radius: 9999px;
+    background: var(--primario);
+    transform: translateX(-100%);
+  }
+}
+
+body:has([data-navegando]) .barra-de-navegacao {
+  animation: navegacao-aparece 120ms ease-out 150ms forwards;
+
+  &::before {
+    animation: navegacao-corre 1.1s ease-in-out 150ms infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::before {
+      width: 100%;
+      animation: none;
+      transform: none;
+    }
+  }
+}
+
+@keyframes navegacao-aparece {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes navegacao-corre {
+  to {
+    transform: translateX(250%);
+  }
+}

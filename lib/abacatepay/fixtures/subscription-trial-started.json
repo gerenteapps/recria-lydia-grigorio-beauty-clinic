@@ -1,0 +1,36 @@
+{
+  "id": "log_sub_trial_5b6c7d8e",
+  "event": "subscription.trial_started",
+  "apiVersion": 2,
+  "devMode": true,
+  "data": {
+    "subscription": {
+      "id": "subs_t1r2i3a4l5",
+      "amount": 9700,
+      "currency": "BRL",
+      "method": "CARD",
+      "status": "ACTIVE",
+      "frequency": "MONTHLY",
+      "trialDays": 7,
+      "trialEndsAt": "2026-12-12T14:02:11.000Z",
+      "canceledAt": null,
+      "cancelPolicy": null,
+      "cancelledDueTo": null
+    },
+    "customer": {
+      "id": "cust_a1b2c3d4e5",
+      "name": "Maria da Silva",
+      "email": "maria@exemplo.com.br",
+      "taxId": "***.456.789-**"
+    },
+    "checkout": {
+      "id": "bill_t5r4i3a2l1",
+      "externalId": "5f1c2b3a-4d5e-4f60-9a7b-8c9d0e1f2a3b",
+      "frequency": "SUBSCRIPTION",
+      "status": "PAID",
+      "devMode": true,
+      "customerId": "cust_a1b2c3d4e5",
+      "metadata": {}
+    }
+  }
+}

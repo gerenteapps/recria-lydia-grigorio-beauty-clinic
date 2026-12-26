@@ -1,0 +1,119 @@
+/* GERADO pela Recr.ia a partir de recria.config.json — não edite; mude o tema no Studio */
+
+@font-face {
+  font-family: "Inter Display";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("/fontes/titulos-300.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Inter Display";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fontes/titulos-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Inter Display";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fontes/titulos-500.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fontes/texto.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("/fontes/mono.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --primario: #d4a017;
+  --primario-hover: #be8e00;
+  --primario-brilho: #e1c794;
+  --sobre-primario: #130c01;
+  --acento: #dfd29b;
+  --raio: 10px;
+  --raio-controle: 10px;
+  --raio-botao: 10px;
+  --raio-cartao: 16px;
+  --raio-dentro: 7px;
+  --raio-selo: 6px;
+  --raio-chip: 6px;
+  --raio-tile: 20%;
+  --respiro-cartao: 20px;
+  --espaco: 1.25rem;
+  --fonte-titulos: "Inter Display", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --fonte-texto: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --fonte-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --display-1-peso: 300;
+  --display-1-largura: 100%;
+  --display-1-tracking: -0.05em;
+  --display-1-altura: 1.04;
+  --display-2-peso: 300;
+  --display-2-largura: 100%;
+  --display-2-tracking: -0.045em;
+  --display-2-altura: 1.08;
+  --h1-peso: 400;
+  --h1-tracking: -0.035em;
+  --h2-peso: 400;
+  --h2-tracking: -0.03em;
+  --h3-peso: 500;
+  --h3-tracking: -0.02em;
+  --kpi-peso: 300;
+  --kpi-largura: 100%;
+  --fonte-rotulo: var(--fonte-texto);
+  --tema-padrao: escuro;
+}
+
+:root:root,
+[data-tema="claro"][data-tema="claro"] {
+  --primario-texto: #8a6600;
+  --fundo: #faf7f3;
+  --fundo-raiz: #f9f7f6;
+  --superficie: #ffffff;
+  --superficie-2: #f5f0e9;
+  --borda: #e1d9c7;
+  --borda-forte: #ddd7c4;
+  --borda-campo: #948b75;
+  --texto: #312a12;
+  --texto-secundario: #716a55;
+  --sombra-cartao: 0 12px 30px -22px rgba(49, 42, 18, 0.19);
+  --sombra-no: 0 4px 8px rgba(49, 42, 18, 0.047);
+  --sombra-flutuante: 0 18px 44px -16px rgba(49, 42, 18, 0.24);
+}
+
+.dark.dark,
+[data-tema="escuro"][data-tema="escuro"] {
+  --primario-texto: #d4a017;
+  --fundo: #0b0a07;
+  --fundo-raiz: #0b0a07;
+  --superficie: #100f0a;
+  --superficie-2: #1c1912;
+  --borda: rgba(255, 255, 255, 0.086);
+  --borda-forte: rgba(255, 255, 255, 0.16);
+  --borda-campo: rgba(255, 255, 255, 0.34);
+  --texto: #f6f1e9;
+  --texto-secundario: #9b9486;
+  --sombra-cartao: none;
+  --sombra-no: none;
+  --sombra-flutuante: 0 18px 44px -16px rgba(0, 0, 0, 0.7);
+}

@@ -1,0 +1,44 @@
+{
+  "id": "log_chk_pix_3f4a5b6c",
+  "event": "checkout.completed",
+  "apiVersion": 2,
+  "devMode": true,
+  "data": {
+    "checkout": {
+      "id": "bill_h6j7k8l9m0",
+      "externalId": "pedido-avulso-001",
+      "url": "https://app.abacatepay.com/pay/bill_h6j7k8l9m0",
+      "amount": 4900,
+      "paidAmount": 4900,
+      "platformFee": 80,
+      "items": [
+        { "id": "prod_c0u1r2s3o4", "externalId": "curso-intensivo", "name": "Curso intensivo", "quantity": 1, "price": 4900 }
+      ],
+      "status": "PAID",
+      "methods": ["PIX"],
+      "frequency": "ONE_TIME",
+      "coupons": [],
+      "devMode": true,
+      "customerId": "cust_a1b2c3d4e5",
+      "receiptUrl": "https://app.abacatepay.com/receipt/bill_h6j7k8l9m0",
+      "metadata": {},
+      "createdAt": "2026-12-05T15:00:00.000Z",
+      "updatedAt": "2026-12-05T15:01:30.000Z",
+      "customerFee": 0,
+      "installmentsCount": 1,
+      "isUpSell": false,
+      "utms": {}
+    },
+    "customer": {
+      "id": "cust_a1b2c3d4e5",
+      "name": "Maria da Silva",
+      "email": "maria@exemplo.com.br",
+      "taxId": "***.456.789-**"
+    },
+    "payerInformation": {
+      "method": "PIX",
+      "utms": {},
+      "PIX": { "name": "MARIA DA SILVA", "taxId": "***.456.789-**", "isSameAsCustomer": true }
+    }
+  }
+}
